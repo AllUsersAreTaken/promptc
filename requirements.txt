@@ -1,0 +1,8 @@
+torch>=2.6
+transformers>=4.45
+datasets>=3.0
+rank_bm25>=0.2.2
+numpy>=1.26
+# only needed by `promptc export --format gguf`
+gguf>=0.10
+sentencepiece>=0.2.0

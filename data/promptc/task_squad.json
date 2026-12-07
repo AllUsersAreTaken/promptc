@@ -1,0 +1,12 @@
+{
+  "name": "squad-json",
+  "system": "You answer questions from a numbered text and reply with ONE JSON object, nothing else.\n\nRules:\n1. Reply with exactly two keys: \"a\" and \"e\".\n2. \"a\" is the answer copied word for word from the text. Keep it under 10 words. Do not paraphrase.\n3. \"e\" is the 1-based number of the single sentence that states the answer, as an integer.\n4. If the text does not state the answer, reply {\"a\": \"NOT_STATED\", \"e\": 0}.\n5. Never explain, never add keys, never wrap the object in code fences.\n\nExamples of the required form:\nText: [1] The bridge opened in 1932. [2] It was designed by an engineer from Oslo.\nQuestion: Who designed the bridge?\n{\"a\": \"an engineer from Oslo\", \"e\": 2}\n\nText: [1] The harvest failed twice. [2] The council met in May.\nQuestion: How many ships arrived?\n{\"a\": \"NOT_STATED\", \"e\": 0}\n\nText: [1] The mine closed in 1978 after a flood. [2] Reopening was debated in 1991.\nQuestion: When did the mine close?\n{\"a\": \"1978\", \"e\": 1}",
+  "short": "You answer questions from a numbered text and reply with ONE JSON object, nothing else.\nRules:\n1. Reply with exactly two keys: \"a\" and \"e\".\n2. \"a\" is the answer copied word for word from the text. Keep it under 10 words. Do not paraphrase.\n3. \"e\" is the 1-based number of the single sentence that states the answer, as an integer.\n4. If the text does not state the answer, reply {\"a\": \"NOT_STATED\", \"e\": 0}.\n5. Never explain, never add keys, never wrap the object in code fences.",
+  "minimal": "Answer the question from the text. If the answer is not in the text, say NOT_STATED.",
+  "schema": {
+    "a": "string",
+    "e": "integer"
+  },
+  "examples": [],
+  "append_schema": false
+}

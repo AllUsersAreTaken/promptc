@@ -1,0 +1,70 @@
+{
+  "name": "code-api-card",
+  "system": "",
+  "schema": {
+    "module": {
+      "name": "file stem, no extension",
+      "kind": "module"
+    },
+    "imports": {
+      "stdlib": [
+        "module names"
+      ],
+      "third_party": [
+        "module names"
+      ],
+      "local": [
+        "module names"
+      ]
+    },
+    "functions": [
+      {
+        "name": "function name",
+        "params": [
+          "parameter names"
+        ],
+        "is_async": "true or false",
+        "returns": "return annotation as written, or null"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": "# path: harness/entropy_audit.py\n#!/usr/bin/env python3\n",
+      "output": {
+        "module": {
+          "name": "entropy_audit",
+          "kind": "module"
+        },
+        "imports": {
+          "stdlib": [],
+          "third_party": [],
+          "local": []
+        },
+        "functions": []
+      }
+    },
+    {
+      "input": "# path: harness/cx_suite.py\n\"\"\"Build the wide diagnostic suite: 50 target/foil pairs per task.\n\nEvery pair is checked at build time: the target and foil must each be exactly one\ntoken and must differ.  The override task also carries a `clean` prompt (new\nfact only) and a `stale` prompt (old fact only) that share the same question\nsuffix, so the final position is aligned for counterfactual patching.\n\nDeterministic: same seed -> same suite.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport itertools\nimport random\n\n",
+      "output": {
+        "module": {
+          "name": "cx_suite",
+          "kind": "module"
+        },
+        "imports": {
+          "stdlib": [
+            "__future__",
+            "itertools",
+            "random"
+          ],
+          "third_party": [],
+          "local": []
+        },
+        "functions": []
+      }
+    }
+  ],
+  "minimal": "Return only the JSON object the schema describes.",
+  "rules": "Copy names exactly as they appear. Use the root module of each import (the part before the first dot). A file next to the source counts as local. List at most 6 functions, in source order. Use [] when empty and null when there is no return annotation.",
+  "append_schema": true
+}

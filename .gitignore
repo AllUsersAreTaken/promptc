@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+data/promptc/*.jsonl
+*.gguf
+*.pt
+*.safetensors
+.env
+.env.*
+*.log
