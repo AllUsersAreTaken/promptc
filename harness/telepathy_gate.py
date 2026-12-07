@@ -1,27 +1,4 @@
-"""Alien latent telepathy: a trained continuous channel through a frozen receiver.
-
-Sender A reads a ledger of 6 records (pseudo-name -> 4-digit number) plus the
-question. Receiver B sees only the question. The only thing that crosses the
-channel is K continuous vectors written into B's input embedding layer. A and B
-are frozen; the channel (K queries cross-attending over A's last-layer states,
-then a linear map into B's embedding space) is trained by backpropagating B's
-answer cross-entropy straight through the frozen receiver.
-
-Arms
-  none     : B answers from the question alone (floor)
-  soft-K   : K trained latent vectors, K in {1,2,4}
-  words-T  : A prompted to transmit in at most T English tokens (no training)
-  shuffled : K=4 latents taken from a different item (control)
-  oracle   : the whole ledger in text (ceiling)
-
-A number is one token per digit in Qwen2.5 (asserted at run time), so a 4-digit
-number costs 4 English tokens and the compression ratio is exact.
-
-Usage
-  .venv/Scripts/python.exe harness/telepathy_gate.py --K 4 --Q 2 --steps 1500
-  .venv/Scripts/python.exe harness/telepathy_gate.py --K 4 --Q 2 --cross
-Env: MODE=smoke cuts the run down. Output: results/telepathy/*.json
-"""
+"""Model runner and LoRA layer."""
 
 from __future__ import annotations
 

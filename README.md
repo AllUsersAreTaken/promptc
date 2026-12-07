@@ -46,19 +46,19 @@ retriever.
 ## Quickstart
 
 ```bash
-pip install -r requirements.txt
+pip install -e .          # installs the `promptc` command
 
 # 1. build a task (downloads the Bitext support-ticket dataset)
 python harness/promptc_policytask.py --out data/promptc --n 320
 
 # 2. compile + held-out gate (trains, prints PASS/FAIL, writes the adapter)
-python harness/promptc.py compile \
+promptc compile \
   --task data/promptc/task_policy.json \
   --data data/promptc/policy_pairs.jsonl \
   --out build/policy_qa_v1 --rank 4 --holdout 50
 
 # 3. ship it
-python harness/promptc.py export --build build/policy_qa_v1 --format gguf --out policy.gguf
+promptc export --build build/policy_qa_v1 --format gguf --out policy.gguf
 ```
 
 `compile` holds the last N pairs out of training, evaluates the base model with
@@ -100,7 +100,10 @@ docs/                          the measurements behind every number above
 
 ## Limitations
 
-- One GPU, one model, one seed per experiment. Differences under ~6 pp at n=300 are noise.
+- One GPU, one seed per experiment. Two models were run: Qwen2.5-1.5B everywhere
+  above, and **SmolLM2-1.7B via `--model` with no code changes** - the SQuAD lexical
+  arm went 0.147 -> 0.567, so the compiler is not Qwen-specific.
+- Differences under ~6 pp at n=300 are noise.
 - The policy sentences are authored, so gold measures conformance to a written policy,
   not human adjudication.
 - GGUF inference was verified through Ollama/llama.cpp on 10 tickets, not as a

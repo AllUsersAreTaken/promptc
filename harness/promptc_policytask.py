@@ -1,23 +1,4 @@
-"""Build a policy-grounded support-triage task from real ticket text.
-
-Tickets are real: `BAAI`-style Bitext customer-support dataset (26,872 rows, each
-with a category, an intent and a customer instruction). Policy text is authored
-here, one sentence per intent, so the gold answer is exact and checkable rather
-than model-generated.
-
-Per record the model sees a window of 8 policy sentences retrieved by BM25 for
-the ticket (numbered 1..8) and must return
-
-    {"category": "billing|refund|account|other",
-     "answer": "<policy sentence, word for word>",
-     "sentence_idx": <int>}
-
-with `answer = NOT_STATED, sentence_idx = -1` when the window does not answer the
-ticket. Negatives are built by retrieving the window from a *different* category,
-which is what a wrong chunk from a real retriever looks like.
-
-    python harness/promptc_policytask.py --out data/promptc --n 250 --neg 0.35
-"""
+"""Policy QA task built from real support tickets."""
 
 from __future__ import annotations
 

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptc"
+version = "0.1.0"
+description = "Compile an invariant prompt into a small adapter, with a held-out gate and PEFT/GGUF export."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "torch>=2.6",
+    "transformers>=4.45",
+    "numpy>=1.26",
+    "rank_bm25>=0.2.2",
+    "datasets>=3.0",
+]
+
+[project.optional-dependencies]
+gguf = ["gguf>=0.10", "sentencepiece>=0.2.0"]
+
+[project.scripts]
+promptc = "promptc:main"
+
+[tool.setuptools]
+package-dir = { "" = "harness" }
+py-modules = [
+    "promptc",
+    "promptc_codetask",
+    "promptc_corpus",
+    "promptc_policytask",
+    "promptc_retrieve",
+    "prompt_realestate",
+    "telepathy_gate",
+]

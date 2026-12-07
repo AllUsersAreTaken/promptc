@@ -1,18 +1,4 @@
-"""Corpus-scale retrieval stress test: does the compiled contract survive noise?
-
-Every unique SQuAD paragraph (train + validation) goes into one MiniLM index.
-For each held-out question we retrieve globally and hand the model the top-k
-paragraphs, so the context contains real distractors that a within-article
-selector never produces. Two things are measured:
-
-  * on items where the gold paragraph was retrieved: joint answer + citation
-    accuracy, against the same model carrying the rules in its prompt;
-  * on items where it was not: whether the model abstains (`NOT_STATED`, which
-    is what the contract asks for) or answers anyway.
-
-    python harness/promptc_corpus.py build --k 1 --budget 400 --out data/promptc/corpus_k1.jsonl
-    python harness/promptc_corpus.py score --data ... --dump ... --arm ...
-"""
+"""Corpus-scale retrieval harness: build and score."""
 
 from __future__ import annotations
 

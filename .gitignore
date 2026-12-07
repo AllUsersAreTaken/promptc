@@ -10,3 +10,4 @@ data/promptc/*.jsonl
 .env
 .env.*
 *.log
+*.egg-info/

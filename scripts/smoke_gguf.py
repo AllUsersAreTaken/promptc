@@ -1,13 +1,4 @@
-"""Verify an exported GGUF answers like the merged PyTorch model.
-
-Sends held-out tickets to a local Ollama model built from the exported GGUF,
-scores them with the same contract metrics `promptc compile` uses, and compares
-each answer string against the PyTorch dump for the same items.
-
-    python scripts/smoke_gguf.py --data build/policy_holdout.jsonl \
-        --task data/promptc/task_policy.json --model promptc-policy-v1 \
-        --ref build/merged10.txt --n 10
-"""
+"""Verify an exported GGUF against the merged PyTorch run."""
 
 from __future__ import annotations
 

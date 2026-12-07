@@ -1,20 +1,4 @@
-"""A nested-schema task with exact labels: Python source -> API card.
-
-Input: one Python file. Output: a 3-level JSON object describing it.
-
-    {"module": {"name": "<file stem>", "kind": "module"},
-     "imports": {"stdlib": [...], "third_party": [...], "local": [...]},
-     "functions": [{"name": ..., "params": [...], "is_async": bool,
-                    "returns": "<annotation>" | null}]}
-
-Gold is computed by `ast`, so there is no annotation budget and the labels are
-exact. This is the task used to test the generic `schema` + `examples` path of
-`promptc.py` at 200 training pairs, and it is unrelated to SQuAD.
-
-Usage:
-    .venv/Scripts/python.exe harness/promptc_codetask.py --out data/promptc \
-        --n-train 200 --n-test 200 --max-chars 4000 --max-funcs 6
-"""
+"""Nested-schema task built from Python source."""
 
 from __future__ import annotations
 

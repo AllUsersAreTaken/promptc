@@ -1,12 +1,4 @@
-"""Off-the-shelf sentence retrievers for the budget arm.
-
-Nothing custom: `rank_bm25` Okapi for lexical retrieval, and
-`sentence-transformers/all-MiniLM-L6-v2` (or `BAAI/bge-small-en-v1.5`) encoded
-with the standard sentence-transformers recipe - mean pooling over the token
-embeddings under the attention mask, then L2 normalisation, score = cosine.
-
-Both return one score per unit, higher is better.
-"""
+"""Off-the-shelf BM25 and dense sentence scorers."""
 
 from __future__ import annotations
 

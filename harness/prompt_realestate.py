@@ -1,24 +1,4 @@
-"""Prompt real estate: what does a 4 MB adapter absorb, and what do freed
-tokens buy at equal total budget?
-
-Frozen gate: docs/PREREGISTRATION_PROMPT_REALESTATE.md
-
-Task = SQuAD 1.1 QA written as a structured-extraction contract:
-    {"a": "<verbatim span>", "e": <1-based sentence index>}
-    {"a": "NOT_STATED", "e": 0} when the answer is not in the text.
-
-The invariant prompt (rules + worked examples, ~240 tokens) is either sent every
-request or absorbed into one rank-8 LoRA trained once for the task. At a fixed
-total prompt budget B, the adapter arm can spend the freed tokens on evidence.
-
-Arms: base_full, base_spec@B, base_nospec@B, adapt_full, adapt@B, adapt_spec@B.
-
-Usage:
-    .venv/Scripts/python.exe harness/prompt_realestate.py --smoke
-    .venv/Scripts/python.exe harness/prompt_realestate.py
-    .venv/Scripts/python.exe harness/prompt_realestate.py --merge
-Output: results/prompt_realestate/arms_<tag>.json, merged into summary.json
-"""
+"""SQuAD prompt real-estate gate harness."""
 
 from __future__ import annotations
 

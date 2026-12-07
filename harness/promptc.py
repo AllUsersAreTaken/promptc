@@ -1,32 +1,4 @@
-"""promptc — compile an invariant prompt into a small adapter.
-
-A developer hands the compiler an invariant prompt (a system prompt, a JSON
-schema, worked examples) and a file of input -> JSON output pairs. The compiler
-trains one rank-8 LoRA that reproduces the contract with a 10-token instruction
-in place of the prompt, and reports what it saved: prompt tokens freed, prefill
-milliseconds, KV bytes, schema validity.
-
-    promptc compile  --task task.json --data train.jsonl --out dir/
-    promptc eval     --task task.json --data test.jsonl --adapter dir/ \
-                     --system minimal --budget 400 --select lex
-    promptc bench    --task task.json --adapter dir/
-    promptc build-squad --out data/promptc
-
-`task.json`:
-    {"system": "<the invariant prompt>", "short": "<optional, no examples>",
-     "minimal": "<the 10-token replacement>", "schema": {...},
-     "examples": [{"input": "...", "output": {...}}]}
-
-`*.jsonl` records:
-    {"text": "<input>"}                     plain input
-    {"units": ["s1", "s2"], "query": "..."} numbered-unit input (budget/selection)
-    plus "answer": {"a": ..., "e": ...} and optionally "absent"
-
-The adapter is one per task, not per document: it is trained once and reused for
-every request, which is the cost model of a deployed prompt.
-
-Everything is measured on one RTX 4060 8 GB; numbers are hardware-specific.
-"""
+"""promptc: compile an invariant prompt into a small adapter."""
 
 from __future__ import annotations
 
