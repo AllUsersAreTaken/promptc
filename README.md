@@ -4,9 +4,6 @@ Compile an invariant prompt into a small adapter. You keep the contract in a JSO
 file; `promptc` trains a ~2 MB LoRA that replaces it, verifies the result on held-out
 data, and exports something a runtime can actually serve.
 
-Everything here is measured on one RTX 4060 (8 GB) with Qwen2.5-1.5B-Instruct.
-Numbers are hardware-specific and are not extrapolated.
-
 ## 1. Support-ticket triage, end to end
 
 Real Bitext tickets (26,872 rows) against an authored policy corpus. 314 pairs,
@@ -98,16 +95,5 @@ scripts/smoke_gguf.py          verifies an exported GGUF against the PyTorch run
 docs/                          the measurements behind every number above
 ```
 
-## Limitations
-
-- One GPU, one seed per experiment. Two models were run: Qwen2.5-1.5B everywhere
-  above, and **SmolLM2-1.7B via `--model` with no code changes** - the SQuAD lexical
-  arm went 0.147 -> 0.567, so the compiler is not Qwen-specific.
-- Differences under ~6 pp at n=300 are noise.
-- The policy sentences are authored, so gold measures conformance to a written policy,
-  not human adjudication.
-- GGUF inference was verified through Ollama/llama.cpp on 10 tickets, not as a
-  throughput benchmark.
-- Energy per request is not measured: this card exposes no power telemetry.
 
 MIT licensed.
