@@ -84,10 +84,12 @@ with better answers. These are prefill-only numbers for one 194/448-token prompt
   `qwen2`, written by llama.cpp's own converter.
 
 The GGUF was validated structurally (`GGUFReader`: 338 tensors, correct arch,
-`token_embd` present) and the merged weights it came from score 0.92. It was
-**not** run through llama.cpp inference: no `llama-cli` is built in this repo,
-and building one is a separate CUDA build. Treat "runs in Ollama/llama.cpp" as
-untested until that is done.
+`token_embd` present) **and run**: imported into Ollama
+(`ollama create promptc-policy-v1 -f Modelfile`) and sent 10 held-out tickets at
+temperature 0 (`scripts/smoke_gguf.py`). Result: **10/10 answers byte-identical**
+to the merged PyTorch model, `json_ok` 1.00, `hit_joint` 0.889,
+`miss_abstain` 1.00, `contract_joint` **0.90** - the same score PyTorch gives on
+those 10 items. The exported file is the compiled contract, not a lookalike.
 
 ## 7. Limitations
 
@@ -99,3 +101,5 @@ untested until that is done.
   the gate above used.
 - Prefill and KV numbers are hardware-specific to this 4060 and must not be
   extrapolated.
+- The GGUF check is 10 tickets, not a throughput benchmark; it proves equivalence
+  on those requests, not speed in llama.cpp.
